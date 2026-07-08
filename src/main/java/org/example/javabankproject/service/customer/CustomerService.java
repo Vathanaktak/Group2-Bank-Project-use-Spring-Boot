@@ -9,4 +9,9 @@ public  interface CustomerService {
     CustomerResponse createCustomer(CustomerRequest customerRequest);
     Boolean login(String username,String password);
     Page<CustomerResponse> getAllCustomer(Pageable pageable);
+    CustomerResponse search(Long id);
+    CustomerResponse delete(Long id);
+    CustomerResponse update(Long id,CustomerRequest customerRequest);
+    Integer updateBalance(String username,Double amount);
+    Integer withdraw(String username,Double amount);
 }

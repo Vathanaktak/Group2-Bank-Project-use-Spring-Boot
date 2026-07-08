@@ -29,4 +29,29 @@ public class CustomerRestController {
                           @RequestParam(defaultValue = "") String password){
         return customerService.login(username,password);
     }
+    @GetMapping("/{id}")
+    public CustomerResponse search(@PathVariable Long id){
+        return customerService.search(id);
+    }
+    @DeleteMapping("/{id}")
+    public CustomerResponse delete(@PathVariable Long id){
+        return customerService.delete(id);
+    }
+    @PatchMapping
+    public CustomerResponse update(Long id,
+                                   CustomerRequest customerRequest){
+        return customerService.update(id,customerRequest);
+    }
+
+    @PutMapping("/updateBalance")
+    public Integer updateBalance(@RequestParam String username
+            ,@RequestParam(defaultValue = "0.0") Double amount){
+        return customerService.updateBalance(username,amount);
+    }
+
+    @PutMapping("/withdraw")
+    public Integer withdraw(@RequestParam String username,
+                            @RequestParam(defaultValue = "0.0") Double amount){
+        return customerService.withdraw(username, amount);
+    }
 }
